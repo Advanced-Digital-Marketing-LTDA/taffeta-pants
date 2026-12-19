@@ -24,7 +24,7 @@ test('every image on the page exists in the repo', () => {
 test('sitemap, robots.txt and canonical point at the same site', () => {
   const loc = read('sitemap.xml').match(/<loc>([^<]+)<\/loc>/)[1];
   assert.equal(loc, canonical);
-  assert.match(read('robots.txt'), new RegExp(`^Sitemap: ${canonical}sitemap\\.xml$`, 'm'));
+  assert.ok(read('robots.txt').split('\n').includes(`Sitemap: ${canonical}sitemap.xml`));
 });
 
 test('llms.txt lists exactly the products on the page', () => {

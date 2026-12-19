@@ -17,4 +17,4 @@ The page lists eight pairs across barrel, wide leg, cargo, tapered and straight 
 
 ## Page
 
-- [Shop page](https://advanced-digital-marketing-ltda.github.io/taffeta-pants/): All eight pairs with photos, prices and buy links.
+- [Shop page](https://advanced-digital-marketing-ltda.github.io/taffeta-pants/): All eight pairs with photos and buy links, and prices for six of them.
