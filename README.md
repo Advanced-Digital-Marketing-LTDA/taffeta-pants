@@ -2,7 +2,7 @@
 
 The taffetapants.com shop page: a one-column edit of designer taffeta pants, each linking to the store that sells it. Built on the ADM Astro template (Site-Bootstrap-ADM) and served by the Astro standalone Node server on Coolify.
 
-Products live in `content/products.json`. The home page, `/sitemap.xml`, `/robots.txt` and `/llms.txt` are all generated from it at build time, with URLs from `SITE_URL`.
+Products live in `content/products.json`; the home page and `/llms.txt` are built from it. The home page, `/sitemap.xml`, `/robots.txt` and `/llms.txt` take their URLs from `SITE_URL` at build time.
 
 ```sh
 cp .env.example .env
