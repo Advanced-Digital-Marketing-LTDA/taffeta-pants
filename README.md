@@ -1,7 +1,22 @@
-# Taffeta Bureau shop page
+# Taffeta Bureau
 
-A one-page, mobile-first shop for designer taffeta pants. Each card links to the store that sells the pair.
+The taffetapants.com shop page: a one-column edit of designer taffeta pants, each linking to the store that sells it. Built on the ADM Astro template (Site-Bootstrap-ADM) and served by the Astro standalone Node server on Coolify.
 
-Static files only: serve the repo root as-is. `sitemap.xml`, `robots.txt`, `llms.txt` and the canonical link point at `https://advanced-digital-marketing-ltda.github.io/taffeta-pants/` (GitHub Pages, deploy from `main`, root folder).
+Products live in `content/products.json`. The home page, `/sitemap.xml`, `/robots.txt` and `/llms.txt` are all generated from it at build time, with URLs from `SITE_URL`.
 
-Run the checks with `npm test` (Node 20 or later).
+```sh
+cp .env.example .env
+npm ci
+npm run check
+npm run build
+npm test
+npm start
+```
+
+Use Node 24.19 and npm 11.9. `npm test` starts the built server and checks the shop links, images, sitemap, robots.txt, llms.txt, `/healthz`, `/build.json` and the 404 page.
+
+## Coolify
+
+Build pack Dockerfile, root context, `/Dockerfile`, exposed port 4321. Set `SITE_URL=https://taffetapants.com` as a build variable and enable source commit availability during build (Advanced → Build) so `/build.json` shows the deployed commit. Keep `HOST=0.0.0.0` and `PORT=4321`. Set the application domain to `https://taffetapants.com:4321` and point the domain's A record at the server. No volume is needed.
+
+After a deploy, check the home page, an image, a missing page (404), `/healthz` (`ok`) and `/build.json`.
