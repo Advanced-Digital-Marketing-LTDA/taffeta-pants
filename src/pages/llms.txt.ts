@@ -5,7 +5,8 @@ const cuts = [...new Set(items.map((p) => p.cut.toLowerCase()))];
 const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs[0]);
 
 const line = (p: (typeof items)[number]) => {
-  const price = p.price ? `${p.price}${p.was ? ` (was ${p.was})` : ''}` : `Price shown on ${p.store}`;
+  const was = p.was ? ` (was ${p.was})` : '';
+  const price = p.price ? p.price + was : `Price shown on ${p.store}`;
   return `- [${p.brand}: ${p.name}](${p.url}): ${p.cut}. ${price}. ${p.waitlist ? 'Waitlist' : 'Buy'} via ${p.store}.`;
 };
 
