@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://advanced-digital-marketing-ltda.github.io/taffeta-pants/sitemap.xml
