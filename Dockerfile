@@ -16,6 +16,8 @@ RUN npm run build && npm prune --omit=dev --ignore-scripts
 
 FROM node:24.24.0-slim
 WORKDIR /app
+# npm is not used at runtime. Without -f, the build fails if a new base image moves it.
+RUN rm -r /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=4321
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
